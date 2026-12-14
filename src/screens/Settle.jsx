@@ -4,7 +4,7 @@ import { navigate, goBack } from '../router.js';
 import { dateLabel, lastSunday, shortLabel } from '../date.js';
 
 const shortDate = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}.${d} (${shortLabel(iso).wd})`; };
-import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, money, resultOf, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
+import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, money, resultOf, hoursLabel, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
 
 export default function Settle({ members, records, putRecord, deleteRecord, query }) {
   const date = query.date || lastSunday();
@@ -137,14 +137,14 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
         <section className="card s-att">
           <div className="s-att-head">
             <span className="legend">
-              <span><i className="dot h20" />2h=1명</span>
-              <span><i className="dot h15" />1.5h=0.75</span>
-              <span><i className="dot h10" />1h=0.5</span>
-              <span><i className="dot h05" />30m=0.25</span>
+              <span><i className="dot h20" />2시간</span>
+              <span><i className="dot h15" />1시간30분</span>
+              <span><i className="dot h10" />1시간</span>
+              <span><i className="dot h05" />30분</span>
             </span>
             {!locked && chosen.length > 0 && <button className="link-btn" onClick={() => setAtt({})}>모두 해제</button>}
           </div>
-          {!locked && <p className="s-tip">이름 탭할 때마다 2시간 → 1시간30분 → 1시간 → 30분 → 불참</p>}
+          {!locked && <p className="s-tip">이름 탭: 2시간 → 1시간30분 → 1시간 → 30분 → 불참 · 참석 시간에 비례해서 나눠요</p>}
           <div className={`chip-grid ${locked ? 'mini' : ''}`}>
             {rows.map((m) => {
               const t = att[m.id];
@@ -168,8 +168,8 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
         {record && ((res) => (
           <section ref={resultRef} className={`card result ${locked ? '' : 'stale'}`}>
             <div className="s-res-head">
-              <span>총 <b>{fmt(res.total)}</b>{record.shuttleBought ? '(콕 포함)' : ''} ÷ <b>{fmt(res.units)}</b>명</span>
-              <span className="per">1인 <b>{fmt(res.perUnit)}</b> 위안</span>
+              <span>참석 <b>{res.headcount}</b>명 · 총 <b>{hoursLabel(res.units * 2)}</b></span>
+              <span className="per">총 <b>{fmt(res.total)}</b> 위안{record.shuttleBought ? ' (콕 포함)' : ''}</span>
             </div>
             <ul className="pay-grid">
               {res.lines.map((l) => (
@@ -191,8 +191,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
 
       <div className="bottom-bar">
         {!locked && <div className="live-sum">
-          참석 <b>{chosen.length}</b>명 · 환산 <b>{fmt(units)}</b>명 · 총 <b>{fmt(total)}</b>
-          {units > 0 && <> · 1인 <b className="accent-text">{fmt(total / units)}</b></>}
+          참석 <b>{chosen.length}</b>명 · 총 <b>{units ? hoursLabel(units * 2) : '0시간'}</b> · <b>{fmt(total)}</b>위안
         </div>}
         <div className="btn-row">
           <button className="btn secondary" disabled={!locked} onClick={() => setLocked(false)}>✏️ 수정</button>

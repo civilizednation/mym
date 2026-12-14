@@ -1,7 +1,7 @@
 import Header from './Header.jsx';
 import { navigate } from '../router.js';
 import { shortLabel } from '../date.js';
-import { fmt, resultOf } from '../settle.js';
+import { fmt, hoursLabel } from '../settle.js';
 
 export default function Records({ records }) {
   const list = Object.values(records).sort((a, b) => b.date.localeCompare(a.date));
@@ -33,14 +33,14 @@ export default function Records({ records }) {
                       <span className={`rc-wd ${l.wd === '일' ? 'sun' : ''}`}>{l.wd}요일</span>
                     </div>
                     <div className="rc-body">
-                      <div className="rc-line">참석 <b>{r.result.headcount}명</b> <span className="muted">(환산 {fmt(r.result.units)}명)</span></div>
+                      <div className="rc-line">참석 <b>{r.result.headcount}명</b> <span className="muted">(총 {hoursLabel(r.result.units * 2)})</span></div>
                       <div className="rc-line muted">
-                        총 {fmt(r.result.total)}위안{r.shuttleBought ? ' · 콕 포함' : ''}
+                        코트 {fmt(r.courtFee)}{r.shuttleBought ? ` + 콕 ${fmt(r.shuttlePrice)}` : ''}
                       </div>
                     </div>
                     <div className="rc-amount">
-                      <span className="muted small">1인</span>
-                      <b>{fmt(resultOf(r).perUnit)}</b>
+                      <span className="muted small">총</span>
+                      <b>{fmt(r.result.total)}</b>
                       <span className="small">위안</span>
                     </div>
                   </button>

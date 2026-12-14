@@ -2,7 +2,7 @@ import { parseName } from './storage.js';
 
 export const DEFAULT_COURT_FEE = 276; // 69위안 × 2시간 × 코트 2개
 export const DEFAULT_SHUTTLE_PRICE = 140;
-// 참석 시간(시간 단위): 2시간 = 1명, 30분마다 0.25명
+// 참석 시간에 비례해서 나눔 (내부 계산 단위: 2시간 = 1, 30분 = 0.25 — 비율만 쓰므로 결과는 시간 비례와 같음)
 export const HOURS_CYCLE = [2, 1.5, 1, 0.5]; // 탭 순서 (그다음은 불참)
 /** 예전 기록('full'/'partial')도 시간으로 변환 */
 export const hoursOf = (a) => a.hours ?? (a.type === 'partial' ? 1 : 2);
@@ -77,7 +77,7 @@ export function resultToText(dateLabel, rec) {
   const out = [
     `🏸 무석연합민턴 ${dateLabel} 엔빵`,
     `코트비 ${fmt(rec.courtFee)}위안${rec.shuttleBought ? ` + 콕 ${fmt(rec.shuttlePrice)}위안` : ''} = ${fmt(r.total)}위안`,
-    `참석 ${r.headcount}명 (환산 ${fmt(r.units)}명) · 1인 ${fmt(r.perUnit)}위안`,
+    `참석 ${r.headcount}명 (총 ${hoursLabel(r.units * 2)})`,
     '',
     ...r.lines.map((l) => `· ${l.label} ${money(l.amount)}위안${l.note ? ` (${l.note})` : ''}`),
   ];
