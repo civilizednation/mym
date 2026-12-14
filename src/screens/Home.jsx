@@ -1,6 +1,6 @@
 import { navigate } from '../router.js';
 import { dateLabel } from '../date.js';
-import { fmt } from '../settle.js';
+import { money, resultOf } from '../settle.js';
 
 const MENU = [
   { to: '/settle', emoji: '💰', title: '코트비 엔빵', sub: '참석 체크하고 바로 정산', tone: 'mint' },
@@ -33,7 +33,7 @@ export default function Home({ records, mode, error }) {
 
       {latest && (
         <button className="latest" onClick={() => navigate(`/settle?date=${latest.date}`)}>
-          최근 모임 · {dateLabel(latest.date)} · 1인 <b>{fmt(latest.result.perUnit)}위안</b>
+          최근 모임 · {dateLabel(latest.date)} · 1인 <b>{money(resultOf(latest).perUnit)}위안</b>
         </button>
       )}
 

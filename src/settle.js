@@ -13,12 +13,12 @@ export const hoursLabel = (h) => {
 };
 export const hoursShort = (h) => ({ 2: '2h', 1.5: '1.5h', 1: '1h', 0.5: '30m' })[h] ?? `${h}h`;
 
-/** 소수 첫째 자리까지 반올림 */
-export const round1 = (n) => Math.round(n * 10) / 10;
-export const fmt = (n) => {
-  const r = round1(n);
-  return Number.isInteger(r) ? r.toLocaleString('ko-KR') : r.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-};
+/** 소수 둘째 자리까지 반올림 (위챗 엔빵과 같은 0.01위안 단위) */
+export const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+/** 인원·코트비 등: 필요한 만큼만 (최대 소수 둘째 자리) */
+export const fmt = (n) => round2(n).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
+/** 정산 금액: 항상 소수 둘째 자리까지 (예: 17.25, 92.00) */
+export const money = (n) => round2(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /**
  * attendees: [{ id, name, parentId, payerName, hours: 2 | 1.5 | 1 | 0.5 }]
@@ -54,7 +54,7 @@ export function computeSettlement({ courtFee, shuttleBought, shuttlePrice, atten
       payerId: g.payerId,
       label,
       units: g.units,
-      amount: round1(perUnit * g.units),
+      amount: round2(perUnit * g.units),
       note: detail.join(', '),
       payerAbsent: !g.self,
     };
@@ -63,20 +63,23 @@ export function computeSettlement({ courtFee, shuttleBought, shuttlePrice, atten
   return {
     total,
     units,
-    perUnit: round1(perUnit),
+    perUnit: round2(perUnit),
     headcount: attendees.length,
     lines,
   };
 }
 
+/** 저장된 기록도 항상 현재 규칙(소수 둘째 자리)으로 다시 계산해서 보여줌 */
+export const resultOf = (rec) => computeSettlement(rec);
+
 export function resultToText(dateLabel, rec) {
-  const r = rec.result;
+  const r = resultOf(rec);
   const out = [
     `🏸 무석연합민턴 ${dateLabel} 엔빵`,
     `코트비 ${fmt(rec.courtFee)}위안${rec.shuttleBought ? ` + 콕 ${fmt(rec.shuttlePrice)}위안` : ''} = ${fmt(r.total)}위안`,
-    `참석 ${r.headcount}명 (환산 ${fmt(r.units)}명) · 1인 ${fmt(r.perUnit)}위안`,
+    `참석 ${r.headcount}명 (환산 ${fmt(r.units)}명) · 1인 ${money(r.perUnit)}위안`,
     '',
-    ...r.lines.map((l) => `· ${l.label} ${fmt(l.amount)}위안${l.note ? ` (${l.note})` : ''}`),
+    ...r.lines.map((l) => `· ${l.label} ${money(l.amount)}위안${l.note ? ` (${l.note})` : ''}`),
   ];
   return out.join('\n');
 }

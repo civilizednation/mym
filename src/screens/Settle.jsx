@@ -4,7 +4,7 @@ import { navigate, goBack } from '../router.js';
 import { dateLabel, lastSunday, shortLabel } from '../date.js';
 
 const shortDate = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}.${d} (${shortLabel(iso).wd})`; };
-import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
+import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, money, resultOf, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
 
 export default function Settle({ members, records, putRecord, deleteRecord, query }) {
   const date = query.date || lastSunday();
@@ -165,17 +165,17 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
         </section>
 
         {/* 결과 */}
-        {record && (
+        {record && ((res) => (
           <section ref={resultRef} className={`card result ${locked ? '' : 'stale'}`}>
             <div className="s-res-head">
-              <span>총 <b>{fmt(record.result.total)}</b>{record.shuttleBought ? '(콕 포함)' : ''} ÷ <b>{fmt(record.result.units)}</b>명</span>
-              <span className="per">1인 <b>{fmt(record.result.perUnit)}</b> 위안</span>
+              <span>총 <b>{fmt(res.total)}</b>{record.shuttleBought ? '(콕 포함)' : ''} ÷ <b>{fmt(res.units)}</b>명</span>
+              <span className="per">1인 <b>{money(res.perUnit)}</b> 위안</span>
             </div>
             <ul className="pay-grid">
-              {record.result.lines.map((l) => (
+              {res.lines.map((l) => (
                 <li key={l.payerId}>
                   <span className="pay-name">{l.label}{l.note && <small>{l.note}</small>}</span>
-                  <b className="pay-amt">{fmt(l.amount)}</b>
+                  <b className="pay-amt">{money(l.amount)}</b>
                 </li>
               ))}
             </ul>
@@ -186,13 +186,13 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
               </div>
             )}
           </section>
-        )}
+        ))(resultOf(record))}
       </main>
 
       <div className="bottom-bar">
         {!locked && <div className="live-sum">
           참석 <b>{chosen.length}</b>명 · 환산 <b>{fmt(units)}</b>명 · 총 <b>{fmt(total)}</b>
-          {units > 0 && <> · 1인 <b className="accent-text">{fmt(total / units)}</b></>}
+          {units > 0 && <> · 1인 <b className="accent-text">{money(total / units)}</b></>}
         </div>}
         <div className="btn-row">
           <button className="btn secondary" disabled={!locked} onClick={() => setLocked(false)}>✏️ 수정</button>
