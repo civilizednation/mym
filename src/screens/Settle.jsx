@@ -3,7 +3,7 @@ import Header from './Header.jsx';
 import { navigate, goBack } from '../router.js';
 import { dateLabel, lastSunday, shortLabel } from '../date.js';
 
-const shortDate = (iso) => { const l = shortLabel(iso); return `${l.md} (${l.wd})`; };
+const shortDate = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}.${d} (${shortLabel(iso).wd})`; };
 import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
 
 export default function Settle({ members, records, putRecord, deleteRecord, query }) {
@@ -112,7 +112,8 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
             <span className="date-text">📅 {shortDate(date)}</span>
             <input type="date" value={date} onChange={(e) => changeDate(e.target.value)} aria-label="날짜 선택" />
           </span>
-          <label className="s-money">
+          <div className="s-fees">
+          <label className="s-money court">
             <span>코트</span>
             <input inputMode="decimal" value={courtFee} disabled={locked} onChange={(e) => setCourtFee(e.target.value.replace(/[^0-9.]/g, ''))} />
           </label>
@@ -128,6 +129,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
             </button>
             <input inputMode="decimal" value={shuttlePrice} disabled={locked || !shuttleBought} onChange={(e) => setShuttlePrice(e.target.value.replace(/[^0-9.]/g, ''))} />
           </span>
+          </div>
         </section>
         <p className="s-unit">단위: 위안 · 코트 69위안 × 2시간 × 2면 = 276</p>
 

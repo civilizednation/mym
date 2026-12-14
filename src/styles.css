@@ -387,3 +387,20 @@ html, body { overflow-x: hidden; }
 .p-chip.h10 .p-tag { color: #0f6e60; }
 .p-chip.h05 .p-tag { color: #0f6e60; }
 .chip-grid.mini .p-chip.h05 { border-width: 1px; }
+
+/* 날짜·코트비·콕 한 줄 배치 (코트비 칸 1.5배) */
+.settle .s-top { flex-wrap: nowrap; gap: 6px; }
+.settle .s-top .date-wrap { flex: none; justify-content: flex-start; padding: 6px 8px; }
+.s-fees { display: flex; align-items: center; gap: 8px; margin-left: auto; flex: none; }
+.settle .s-money.court input { width: 78px; }
+@media (max-width: 370px) {
+  .settle .s-top { padding: 10px 8px; gap: 4px; }
+  .settle .date-wrap { font-size: 13px; padding: 5px 6px; }
+  .settle .date-wrap::after { margin-left: 2px; }
+  .s-fees { gap: 5px; }
+  .settle .s-money { font-size: 13px; gap: 3px; }
+  .settle .s-money input { font-size: 15px; padding: 0 5px; width: 44px; }
+  .settle .s-money.court input { width: 66px; }
+  .settle .check { font-size: 13px; gap: 3px; }
+  .settle .check .box { width: 20px; height: 20px; }
+}
