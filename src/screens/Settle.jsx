@@ -4,7 +4,7 @@ import { navigate, goBack } from '../router.js';
 import { dateLabel, lastSunday, shortLabel } from '../date.js';
 
 const shortDate = (iso) => { const l = shortLabel(iso); return `${l.md} (${l.wd})`; };
-import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, resultToText, UNIT } from '../settle.js';
+import { computeSettlement, DEFAULT_COURT_FEE, DEFAULT_SHUTTLE_PRICE, fmt, hoursOf, hoursShort, HOURS_CYCLE, resultToText, unitsOfHours } from '../settle.js';
 
 export default function Settle({ members, records, putRecord, deleteRecord, query }) {
   const date = query.date || lastSunday();
@@ -13,7 +13,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
   const [courtFee, setCourtFee] = useState(String(record?.courtFee ?? DEFAULT_COURT_FEE));
   const [shuttleBought, setShuttleBought] = useState(record?.shuttleBought ?? false);
   const [shuttlePrice, setShuttlePrice] = useState(String(record?.shuttlePrice ?? DEFAULT_SHUTTLE_PRICE));
-  const [att, setAtt] = useState(() => Object.fromEntries((record?.attendees ?? []).map((a) => [a.id, a.type])));
+  const [att, setAtt] = useState(() => Object.fromEntries((record?.attendees ?? []).map((a) => [a.id, hoursOf(a)])));
   const [locked, setLocked] = useState(!!record);
   const [toast, setToast] = useState('');
   const resultRef = useRef(null);
@@ -27,7 +27,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
   const byId = Object.fromEntries(rows.map((m) => [m.id, m]));
 
   const chosen = rows.filter((m) => att[m.id]);
-  const units = chosen.reduce((s, m) => s + UNIT[att[m.id]], 0);
+  const units = chosen.reduce((s, m) => s + unitsOfHours(att[m.id]), 0);
   const total = (Number(courtFee) || 0) + (shuttleBought ? Number(shuttlePrice) || 0 : 0);
 
   const showToast = (t) => {
@@ -35,13 +35,13 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
     setTimeout(() => setToast(''), 1800);
   };
 
-  // 탭할 때마다: 없음 → 2시간 → 1시간↓ → 없음
+  // 탭할 때마다: 불참 → 2시간 → 1시간30분 → 1시간 → 30분 → 불참
   const cycle = (id) => {
     if (locked) return;
     setAtt((a) => {
       const next = { ...a };
-      if (!next[id]) next[id] = 'full';
-      else if (next[id] === 'full') next[id] = 'partial';
+      const i = next[id] ? HOURS_CYCLE.indexOf(next[id]) : -1;
+      if (i + 1 < HOURS_CYCLE.length) next[id] = HOURS_CYCLE[i + 1];
       else delete next[id];
       return next;
     });
@@ -64,7 +64,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
         name: m.name,
         parentId: m.ghost ? m.parentId : parent ? m.parentId : null,
         payerName: parent ? parent.name : m.payerName ?? null,
-        type: att[m.id],
+        hours: att[m.id],
       };
     });
     const input = {
@@ -135,12 +135,14 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
         <section className="card s-att">
           <div className="s-att-head">
             <span className="legend">
-              <span><i className="dot full" />2시간 = 1명</span>
-              <span><i className="dot partial" />1시간↓ = 0.5명</span>
+              <span><i className="dot h20" />2h=1명</span>
+              <span><i className="dot h15" />1.5h=0.75</span>
+              <span><i className="dot h10" />1h=0.5</span>
+              <span><i className="dot h05" />30m=0.25</span>
             </span>
             {!locked && chosen.length > 0 && <button className="link-btn" onClick={() => setAtt({})}>모두 해제</button>}
           </div>
-          {!locked && <p className="s-tip">이름 탭 → 2시간 → 1시간↓ → 해제</p>}
+          {!locked && <p className="s-tip">이름 탭할 때마다 2시간 → 1시간30분 → 1시간 → 30분 → 불참</p>}
           <div className={`chip-grid ${locked ? 'mini' : ''}`}>
             {rows.map((m) => {
               const t = att[m.id];
@@ -148,12 +150,12 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
               return (
                 <button
                   key={m.id}
-                  className={`p-chip ${t || ''} ${m.parentId ? 'kid' : ''} ${m.ghost ? 'ghost' : ''}`}
+                  className={`p-chip ${t ? 'h' + String(t * 10).padStart(2, '0') : ''} ${m.parentId ? 'kid' : ''} ${m.ghost ? 'ghost' : ''}`}
                   disabled={locked}
                   onClick={() => cycle(m.id)}
                 >
                   <span className="p-name">{m.name}</span>
-                  {t && <span className="p-tag">{t === 'full' ? '2h' : '½'}</span>}
+                  {t && <span className="p-tag">{hoursShort(t)}</span>}
                 </button>
               );
             })}

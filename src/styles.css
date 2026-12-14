@@ -353,3 +353,37 @@ html, body { overflow-x: hidden; }
 }
 
 .hero-icon { width: 104px; height: 104px; border-radius: 28px; box-shadow: 0 10px 24px rgba(31, 152, 134, 0.28); animation: bob 3s ease-in-out infinite; }
+
+/* 30분 단위 참석 (2h / 1.5h / 1h / 30m) */
+.dot.h20 { background: var(--mint); }
+.dot.h15 { background: #7fd3c4; }
+.dot.h10 { background: var(--sun); }
+.dot.h05 { background: var(--peach); }
+.settle .legend { gap: 8px; flex-wrap: wrap; font-size: 12px; }
+.settle .dot { width: 9px; height: 9px; margin-right: 3px; }
+.p-chip.h20 { background: var(--mint); color: #fff; border-color: var(--mint); }
+.p-chip.h15 { background: #7fd3c4; color: #0d4a40; border-color: #7fd3c4; }
+.p-chip.h10 { background: var(--sun); color: #5c4300; border-color: var(--sun); }
+.p-chip.h05 { background: var(--peach); color: #fff; border-color: var(--peach); }
+.p-chip.h15 .p-tag { color: #1f9886; }
+.p-chip.h10 .p-tag { color: #8a6400; }
+.p-chip.h05 .p-tag { color: #c4513f; }
+/* 정산 후 미니 칩: 2시간이 아닌 사람만 시간 표시 */
+.chip-grid.mini .p-chip:not(.h20) .p-tag { display: inline; position: static; box-shadow: none; background: rgba(255,255,255,0.7); margin-left: 3px; height: auto; line-height: 1.4; padding: 0 3px; min-width: 0; }
+.chip-grid.mini .p-chip.partial::after { content: none; }
+
+/* 시간별 색상: 같은 청록 계열, 2시간 가장 진함 → 30분 가장 연함 */
+:root { --h20: #0f6e60; --h15: #24a891; --h10: #7fd6c6; --h05: #d3f3ed; }
+.dot.h20 { background: var(--h20); }
+.dot.h15 { background: var(--h15); }
+.dot.h10 { background: var(--h10); }
+.dot.h05 { background: var(--h05); box-shadow: inset 0 0 0 1.5px var(--h15); }
+.p-chip.h20 { background: var(--h20); color: #fff; border-color: var(--h20); }
+.p-chip.h15 { background: var(--h15); color: #fff; border-color: var(--h15); }
+.p-chip.h10 { background: var(--h10); color: #0b4a40; border-color: var(--h10); }
+.p-chip.h05 { background: var(--h05); color: #0f6e60; border: 2px solid var(--h15); }
+.p-chip.h20 .p-tag { color: var(--h20); }
+.p-chip.h15 .p-tag { color: var(--h15); }
+.p-chip.h10 .p-tag { color: #0f6e60; }
+.p-chip.h05 .p-tag { color: #0f6e60; }
+.chip-grid.mini .p-chip.h05 { border-width: 1px; }
