@@ -1,7 +1,7 @@
 import Header from './Header.jsx';
 import { navigate } from '../router.js';
 import { shortLabel } from '../date.js';
-import { fmt, money, resultOf } from '../settle.js';
+import { fmt, resultOf } from '../settle.js';
 
 export default function Records({ records }) {
   const list = Object.values(records).sort((a, b) => b.date.localeCompare(a.date));
@@ -40,7 +40,7 @@ export default function Records({ records }) {
                     </div>
                     <div className="rc-amount">
                       <span className="muted small">1인</span>
-                      <b>{money(resultOf(r).perUnit)}</b>
+                      <b>{fmt(resultOf(r).perUnit)}</b>
                       <span className="small">위안</span>
                     </div>
                   </button>

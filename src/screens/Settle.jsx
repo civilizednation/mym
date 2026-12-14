@@ -169,7 +169,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
           <section ref={resultRef} className={`card result ${locked ? '' : 'stale'}`}>
             <div className="s-res-head">
               <span>총 <b>{fmt(res.total)}</b>{record.shuttleBought ? '(콕 포함)' : ''} ÷ <b>{fmt(res.units)}</b>명</span>
-              <span className="per">1인 <b>{money(res.perUnit)}</b> 위안</span>
+              <span className="per">1인 <b>{fmt(res.perUnit)}</b> 위안</span>
             </div>
             <ul className="pay-grid">
               {res.lines.map((l) => (
@@ -192,7 +192,7 @@ export default function Settle({ members, records, putRecord, deleteRecord, quer
       <div className="bottom-bar">
         {!locked && <div className="live-sum">
           참석 <b>{chosen.length}</b>명 · 환산 <b>{fmt(units)}</b>명 · 총 <b>{fmt(total)}</b>
-          {units > 0 && <> · 1인 <b className="accent-text">{money(total / units)}</b></>}
+          {units > 0 && <> · 1인 <b className="accent-text">{fmt(total / units)}</b></>}
         </div>}
         <div className="btn-row">
           <button className="btn secondary" disabled={!locked} onClick={() => setLocked(false)}>✏️ 수정</button>

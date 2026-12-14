@@ -17,7 +17,7 @@ export const hoursShort = (h) => ({ 2: '2h', 1.5: '1.5h', 1: '1h', 0.5: '30m' })
 export const round2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
 /** 인원·코트비 등: 필요한 만큼만 (최대 소수 둘째 자리) */
 export const fmt = (n) => round2(n).toLocaleString('ko-KR', { maximumFractionDigits: 2 });
-/** 정산 금액: 항상 소수 둘째 자리까지 (예: 17.25, 92.00) */
+/** 각자 내는 엔빵 금액만: 항상 소수 둘째 자리까지 (예: 17.25, 92.00) */
 export const money = (n) => round2(n).toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /**
@@ -77,7 +77,7 @@ export function resultToText(dateLabel, rec) {
   const out = [
     `🏸 무석연합민턴 ${dateLabel} 엔빵`,
     `코트비 ${fmt(rec.courtFee)}위안${rec.shuttleBought ? ` + 콕 ${fmt(rec.shuttlePrice)}위안` : ''} = ${fmt(r.total)}위안`,
-    `참석 ${r.headcount}명 (환산 ${fmt(r.units)}명) · 1인 ${money(r.perUnit)}위안`,
+    `참석 ${r.headcount}명 (환산 ${fmt(r.units)}명) · 1인 ${fmt(r.perUnit)}위안`,
     '',
     ...r.lines.map((l) => `· ${l.label} ${money(l.amount)}위안${l.note ? ` (${l.note})` : ''}`),
   ];
