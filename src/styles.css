@@ -417,3 +417,4 @@ html, body { overflow-x: hidden; }
 .kogi-canvas { position: absolute; left: 0; bottom: 0; width: 118px; height: 118px; will-change: transform; }
 .home .sync { margin-top: 2px; }
 .home { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+.home .sync:not(.err) { font-family: var(--cute); font-size: 15px; color: var(--mint-d); }

@@ -9,14 +9,13 @@ const MENU = [
   { to: '/members', emoji: '👥', title: '멤버', sub: '추가 · 편집 · 삭제', tone: 'peach' },
 ];
 
-export default function Home({ records, mode, error }) {
+export default function Home({ records, error }) {
   const latest = Object.values(records).sort((a, b) => b.date.localeCompare(a.date))[0];
   return (
     <div className="home">
       <div className="hero">
         <img className="hero-kogi" src="/kogi.webp" alt="콕이" width="172" height="180" />
         <h1 className="title">무석연합민턴</h1>
-        <p className="subtitle">매주 일요일 오후, 함께 치는 배드민턴</p>
       </div>
 
       <nav className="menu">
@@ -41,7 +40,7 @@ export default function Home({ records, mode, error }) {
       <Kogi3D />
 
       <p className={`sync ${error ? 'err' : ''}`}>
-        {error ? '⚠️ 서버 연결 오류 — 인터넷을 확인해 주세요' : mode === 'cloud' ? '☁️ 모든 회원이 같은 기록을 함께 봐요' : '📱 이 기기에만 저장 중 (Firebase 미연결)'}
+        {error ? '⚠️ 서버 연결 오류 — 인터넷을 확인해 주세요' : '함께 치고, 함께 웃고, 함께 건강하게 🏸'}
       </p>
     </div>
   );
