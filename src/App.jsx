@@ -5,6 +5,7 @@ import Home from './screens/Home.jsx';
 import Members from './screens/Members.jsx';
 import Records from './screens/Records.jsx';
 import Settle from './screens/Settle.jsx';
+import KogiIntro from './screens/KogiIntro.jsx';
 
 export default function App() {
   const route = useRoute();
@@ -32,6 +33,9 @@ export default function App() {
     setRecords((rs) => { const n = { ...rs }; delete n[date]; return n; });
     db.deleteRecord(date).catch(fail);
   }, []);
+
+  // 캐릭터 소개는 모임 데이터가 필요 없어서 바로 보여줌
+  if (route.path === '/kogi') return <KogiIntro />;
 
   if (!members || !records) {
     return (

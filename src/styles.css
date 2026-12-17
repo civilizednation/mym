@@ -418,3 +418,32 @@ html, body { overflow-x: hidden; }
 .home .sync { margin-top: 2px; }
 .home { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .home .sync:not(.err) { font-family: var(--cute); font-size: 15px; color: var(--mint-d); }
+
+/* ---------- 콕이 소개 (#/kogi) ---------- */
+.hero-kogi-btn { display: block; padding: 0; background: none; border: 0; cursor: pointer; }
+.hero-kogi-btn:active .hero-kogi { opacity: 0.8; }
+.kogi-stage { cursor: pointer; }
+.kogi-intro .topbar h1 { padding-left: 8px; }
+.ki-close { font-size: 22px; color: var(--ink); }
+.ki-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: #eef1f0; box-shadow: var(--shadow); object-fit: cover; }
+.ki-card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px; margin-top: 14px; }
+.ki-profile { text-align: center; }
+.ki-main { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
+.ki-name { font-family: var(--cute); font-weight: 400; font-size: 30px; margin: 4px 0 6px; }
+.ki-en { font-size: 16px; color: var(--muted); margin-left: 4px; }
+.ki-desc { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.65; word-break: keep-all; }
+.ki-tags { display: flex; justify-content: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.ki-tags span { background: var(--mint-l); color: var(--mint-d); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 99px; }
+.ki-h2 { font-family: var(--cute); font-weight: 400; font-size: 20px; margin: 0 0 8px; }
+.ki-h2 .muted { font-family: var(--font); font-size: 13px; }
+.ki-viewer { position: relative; height: min(70vw, 340px); border-radius: 16px; background: radial-gradient(circle at 50% 40%, #ffffff, var(--mint-l)); overflow: hidden; }
+.ki-canvas { position: absolute; inset: 0; touch-action: none; }
+.ki-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; margin: 0; font-size: 14px; }
+.ki-hint { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 12px; color: var(--muted); pointer-events: none; }
+.ki-motions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.ki-motion { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border-radius: 14px; background: #f3f7f6; font-size: 14px; font-weight: 600; color: var(--ink); transition: transform 0.1s; }
+.ki-motion:active { transform: scale(0.95); }
+.ki-motion.on { background: var(--mint); color: #fff; }
+.ki-motion:disabled { opacity: 0.5; }
+.ki-motion-emoji { font-size: 20px; }
+.ki-home { width: 100%; margin-top: 16px; margin-bottom: env(safe-area-inset-bottom); }

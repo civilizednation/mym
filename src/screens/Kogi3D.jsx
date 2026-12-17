@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
+import { navigate } from '../router.js';
 
 // cnation-3d 캐릭터 보관함의 "콕이"(id: kogi) — 사용법: cnation-3d/docs/USAGE.md (C. React 방식)
 // 홈 화면 아래쪽을 좌우로 걸어다니다가, 멈출 때마다 스매시·만세·깡충·손 흔들기 중 하나를 해요.
+// 탭하면 콕이 소개 화면(#/kogi)으로 가요.
 const SCRIPT_SRC = 'https://civilizednation.github.io/cnation-3d/cnation-3d.js';
 
 const ACTIONS = ['swing', 'cheer', 'hop', 'wave', 'swing', 'hop'];
@@ -11,7 +13,7 @@ const TURN_SEC = 0.35;
 const ACTION_SEC = 2.6;
 
 let loading = null;
-function loadCnation3D() {
+export function loadCnation3D() {
   if (window.Cnation3D) return Promise.resolve(window.Cnation3D);
   if (!loading) {
     loading = new Promise((resolve, reject) => {
@@ -62,12 +64,7 @@ export default function Kogi3D() {
       turnTo(target > st.x ? WALK_YAW : -WALK_YAW, 'walk');
     }
 
-    tapRef.current = () => {
-      if (!inst) return;
-      if (st.mode === 'act') { startAct(); return; }
-      inst.play('idle');
-      turnTo(0, 'act');
-    };
+    tapRef.current = () => navigate('/kogi');
 
     let last = 0;
     function loop(now) {
@@ -119,7 +116,7 @@ export default function Kogi3D() {
   }, []);
 
   return (
-    <div ref={stageRef} className="kogi-stage" onClick={() => tapRef.current()} aria-hidden="true">
+    <div ref={stageRef} className="kogi-stage" onClick={() => tapRef.current()} role="button" aria-label="콕이 소개 보기">
       <div ref={boxRef} className="kogi-canvas" />
     </div>
   );

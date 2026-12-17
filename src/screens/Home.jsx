@@ -14,7 +14,9 @@ export default function Home({ records, error }) {
   return (
     <div className="home">
       <div className="hero">
-        <img className="hero-kogi" src="/kogi.webp" alt="콕이" width="172" height="180" />
+        <button className="hero-kogi-btn" onClick={() => navigate('/kogi')} aria-label="콕이 소개 보기">
+          <img className="hero-kogi" src="/kogi.webp" alt="콕이" width="172" height="180" />
+        </button>
         <h1 className="title">무석연합민턴</h1>
       </div>
 
